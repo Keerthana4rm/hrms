@@ -16,6 +16,7 @@
   "resume_link",
   "column_break_4",
   "status",
+  "pipeline_stage",
   "scheduled_on",
   "from_time",
   "to_time",
@@ -60,6 +61,12 @@
    "options": "Pending\nUnder Review\nCleared\nRejected\nCancelled",
    "reqd": 1
   },
+  {
+  "fieldname": "pipeline_stage",
+  "fieldtype": "Select",
+  "label": "Pipeline Stage",
+  "options": "Screening\nTechnical Round 1\nTechnical Round 2\nHR Round\nOffered\nRejected"
+},
   {
    "fieldname": "ratings_section",
    "fieldtype": "Section Break",

@@ -9,16 +9,16 @@ frappe.listview_settings["Job Applicant"] = {
 	},
 
 	get_indicator: function (doc) {
-		if (doc.status === "Accepted") {
-			return [__(doc.status), "green", "status,=," + doc.status];
-		} else if (doc.status === "Shortlisted") {
-			return [__(doc.status), "blue", "status,=," + doc.status];
-		} else if (["Open", "Replied"].includes(doc.status)) {
-			return [__(doc.status), "orange", "status,=," + doc.status];
-		} else if (["Hold", "Rejected"].includes(doc.status)) {
-			return [__(doc.status), "red", "status,=," + doc.status];
-		}
-	},
+    if (doc.status === "Accepted") {
+        return [__(doc.status), "green", "status,=," + doc.status];
+    } else if (doc.status === "Shortlisted") {
+        return [__(doc.status), "blue", "status,=," + doc.status];
+    } else if (["Open", "Replied"].includes(doc.status)) {
+        return [__(doc.status), "orange", "status,=," + doc.status];
+    } else if (["Hold", "Rejected"].includes(doc.status)) {
+        return [__(doc.status), "red", "status,=," + doc.status];
+    }
+  },
 };
 
 // Replaces the inline textarea UX with a direct frappe.new_doc() call so the
