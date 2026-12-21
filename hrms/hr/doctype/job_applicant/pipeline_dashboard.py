@@ -14,9 +14,10 @@ def get_pipeline_stage_counts():
 
     results = frappe.db.sql("""
         SELECT pipeline_stage, COUNT(*) AS total
-        FROM `tabInterview`
+        FROM `tabJob Applicant`
         WHERE DATE(creation) = CURDATE()
         AND pipeline_stage IS NOT NULL
+        AND pipeline_stage != ''
         GROUP BY pipeline_stage
     """, as_dict=True)
 

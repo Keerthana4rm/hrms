@@ -313,11 +313,9 @@ PIPELINE_STAGES = [
     "Offered",
     "Rejected",
 ]
-
-
 @frappe.whitelist(methods=["POST"])
 def update_pipeline_stage(applicant_id: str, stage: str) -> dict:
-    """Update the pipeline stage of an applicant's interviews."""
+    """Update the pipeline stage of an applicant and their interviews."""
 
     if not applicant_id:
         frappe.throw(_("Applicant ID is required"))
@@ -325,8 +323,7 @@ def update_pipeline_stage(applicant_id: str, stage: str) -> dict:
     if stage not in PIPELINE_STAGES:
         frappe.throw(_("Invalid pipeline stage"))
 
-    if not frappe.db.exists("Job Applicant", applicant_id):
-        frappe.throw(_("Job Applicant does not exist"))
+    applicant = frappe.get_doc("Job Applicant", applicant_id)
 
     frappe.has_permission(
         "Job Applicant",
@@ -335,14 +332,14 @@ def update_pipeline_stage(applicant_id: str, stage: str) -> dict:
         throw=True,
     )
 
+    applicant.pipeline_stage = stage
+    applicant.save()
+
     interviews = frappe.get_all(
         "Interview",
         filters={"job_applicant": applicant_id},
         pluck="name",
     )
-
-    if not interviews:
-        frappe.throw(_("No interviews found for this applicant"))
 
     for interview_name in interviews:
         interview = frappe.get_doc("Interview", interview_name)
