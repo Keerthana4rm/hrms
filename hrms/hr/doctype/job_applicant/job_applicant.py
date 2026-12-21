@@ -305,3 +305,50 @@ def get_applicant_to_hire_percentage() -> dict:
 		"value": flt(total_hired) / flt(total_applicants) * 100 if total_applicants else 0,
 		"fieldtype": "Percent",
 	}
+PIPELINE_STAGES = [
+    "Screening",
+    "Technical Round 1",
+    "Technical Round 2",
+    "HR Round",
+    "Offered",
+    "Rejected",
+]
+@frappe.whitelist(methods=["POST"])
+def update_pipeline_stage(applicant_id: str, stage: str) -> dict:
+    """Update the pipeline stage of an applicant and their interviews."""
+
+    if not applicant_id:
+        frappe.throw(_("Applicant ID is required"))
+
+    if stage not in PIPELINE_STAGES:
+        frappe.throw(_("Invalid pipeline stage"))
+
+    applicant = frappe.get_doc("Job Applicant", applicant_id)
+
+    frappe.has_permission(
+        "Job Applicant",
+        ptype="write",
+        doc=applicant_id,
+        throw=True,
+    )
+
+    applicant.pipeline_stage = stage
+    applicant.save()
+
+    interviews = frappe.get_all(
+        "Interview",
+        filters={"job_applicant": applicant_id},
+        pluck="name",
+    )
+
+    for interview_name in interviews:
+        interview = frappe.get_doc("Interview", interview_name)
+        interview.pipeline_stage = stage
+        interview.save()
+
+    return {
+        "message": "Pipeline stage updated successfully",
+        "applicant_id": applicant_id,
+        "stage": stage,
+        "updated_interviews": len(interviews),
+    }
