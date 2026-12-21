@@ -1,34 +1,35 @@
 # Week 2 Day 1 – Self Review
 
-## Project: Frappe HR – Interview Status Tracking
+## Project: Frappe HR – Interview Pipeline Tracking
 
 ### Tasks Completed
 
-1. Added pipeline_stage field to Interview DocType.
-2. Added update_pipeline_stage Python method.
-3. Updated Job Applicant status indicators.
-4. Created pipeline dashboard count query.
-5. Prepared API endpoint for testing.
+1. Added Pipeline Stage field to the Interview DocType.
+2. Added Pipeline Stage field to the Job Applicant DocType.
+3. Created a Python method to update applicant stages and linked interviews.
+4. Added coloured pipeline status indicators to the Job Applicant list.
+5. Created a dashboard query and API endpoint for pipeline stage counts.
 
-### Validation
+### Testing and Validation
 
-- Interview JSON: Validated successfully.
-- Python files: Syntax validation passed.
-- JavaScript file: Syntax validation passed.
-- Git diff check: Passed.
-- Git commit: Created successfully.
+- Verified Pipeline Stage fields in the Frappe application.
+- Tested applicant pipeline stage updates using an authenticated API POST request.
+- Verified that the linked Interview stage updates automatically.
+- Verified coloured pipeline indicators in the Job Applicant list.
+- Tested dashboard counts using bench execute.
+- Confirmed Technical Round 2 count was 1.
+- Tested invalid stage validation and confirmed that invalid values are rejected.
+- Python syntax compilation passed.
+- JSON validation passed.
+- Git whitespace check passed.
+
+### Git Details
+
+- Branch: feat/cynaris-w2d1-keerthana
+- Personal repository: Keerthana4rm/hrms
+- Implementation commit: da4a7ee82
+- Changes successfully pushed to the personal GitHub fork.
 
 ### Pending
 
-- Live Frappe application testing.
-- API testing using curl.
-- Screenshot evidence.
-- Dashboard runtime verification.
-
-### Git Branch
-
-feat/cynaris-w2d1-keerthana
-
-### Commit
-
-d3cfe67ef
+- Share the GitHub branch link with the internship team.
