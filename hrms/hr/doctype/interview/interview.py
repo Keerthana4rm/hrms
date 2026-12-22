@@ -495,3 +495,31 @@ def get_events(start: str, end: str, filters: str | None = None):
 		events.append(interview_data)
 
 	return events
+
+@frappe.whitelist(methods=["POST"])
+def update_pipeline_stage(applicant_id: str, stage: str):
+        allowed_stages = [
+                "Screening",
+                "Technical Round 1",
+                "Technical Round 2",
+                "HR Round",
+                "Offered",
+                "Rejected",
+        ]
+
+        if not applicant_id:
+                frappe.throw(_("Please specify a Job Applicant."))
+
+        if stage not in allowed_stages:
+                frappe.throw(_("Invalid pipeline stage."))
+
+        applicant = frappe.get_doc("Job Applicant", applicant_id)
+        applicant.check_permission("write")
+        applicant.pipeline_stage = stage
+        applicant.save()
+
+        return {
+                "message": "Pipeline stage updated successfully",
+                "applicant_id": applicant_id,
+                "pipeline_stage": stage,
+        }
